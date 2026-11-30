@@ -40,15 +40,20 @@ namespace ThemeEditor.Tests
             Assert.Equal(46, BothScreens.BottomLeft);
             // Hinge gaps measured on product photos, in screen pixels
             Assert.Equal(92, BothScreens.Find("3DS").Gap);
+            Assert.Equal(70, BothScreens.Find("3DS XL").Gap);
+            Assert.Equal(30, BothScreens.Find("2DS").Gap);
             Assert.Equal(88, BothScreens.Find("New 3DS").Gap);
             Assert.Equal(73, BothScreens.Find("New 3DS XL").Gap);
             Assert.Equal(85, BothScreens.Find("New 2DS XL").Gap);
             Assert.Equal(240 + 73 + 240, NewXL.Height);
             Assert.Same(BothScreens.DefaultModel, BothScreens.Find("Game Boy"));
+            Assert.Equal("New 3DS XL", BothScreens.DefaultModel.Name);
         }
 
         [Theory]
         [InlineData("3DS")]
+        [InlineData("3DS XL")]
+        [InlineData("2DS")]
         [InlineData("New 3DS")]
         [InlineData("New 3DS XL")]
         [InlineData("New 2DS XL")]

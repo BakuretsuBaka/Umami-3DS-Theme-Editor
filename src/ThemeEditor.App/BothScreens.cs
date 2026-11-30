@@ -30,18 +30,21 @@ namespace ThemeEditor.App
         }
 
         /// <summary>
-        ///     Gaps between the lit areas of the screens, in screen pixels, measured on straight-on product photos
-        ///     (about ±2 px; Nintendo does not publish them). The original 3DS XL and the 2DS are not measured yet.
+        ///     Gaps between the lit areas of the screens, in screen pixels (Nintendo does not publish them): measured on
+        ///     straight-on product photos (about ±2 px), the original 3DS XL and the 2DS from a console skin. The 2DS is one
+        ///     flat slate with no hinge, hence its small gap. In order of release; settings keep the model by name.
         /// </summary>
         public static readonly Model[] Models =
         {
             new Model("3DS", 92),
+            new Model("3DS XL", 70),
+            new Model("2DS", 30),
             new Model("New 3DS", 88),
             new Model("New 3DS XL", 73),
             new Model("New 2DS XL", 85)
         };
 
-        public static Model DefaultModel => Models[2];
+        public static Model DefaultModel => Models.First(m => m.Name == "New 3DS XL");
 
         /// <summary>The model with this name, or the default one.</summary>
         public static Model Find(string name) =>
