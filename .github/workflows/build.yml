@@ -53,7 +53,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION=0.0.0-dev
-          bash packaging/package.sh "$VERSION" "win-x64 win-arm64"
+          bash packaging/package.sh "$VERSION" "win-x64"
       - uses: actions/upload-artifact@v4
         with:
           name: windows

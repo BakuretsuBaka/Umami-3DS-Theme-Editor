@@ -3,7 +3,9 @@
 # Usage: packaging/package.sh [version]
 set -euo pipefail
 VERSION="${1:-2.0.0}"
-RIDS="${2:-win-x64 win-arm64 linux-x64 linux-arm64 osx-x64 osx-arm64}"
+# No win-arm64: Windows 11 on ARM runs the x64 build through its emulation, and the x64 setup
+# accepts ARM PCs (x64compatible in umami.iss). Pass it explicitly to build one anyway.
+RIDS="${2:-win-x64 linux-x64 linux-arm64 osx-x64 osx-arm64}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PROJECT="$ROOT/src/ThemeEditor.App/ThemeEditor.App.csproj"
 OUT="$ROOT/dist"

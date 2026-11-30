@@ -107,7 +107,7 @@ namespace ThemeEditor.App
 
         /// <summary>The files a release has, by the end of their name, for when only the release page can be read.</summary>
         private static readonly string[] AssetSuffixes =
-            { "win-x64-setup.exe", "win-arm64-setup.exe", "osx-x64.dmg", "osx-arm64.dmg" };
+            { "win-x64-setup.exe", "osx-x64.dmg", "osx-arm64.dmg" };
 
         /// <summary>
         ///     The newest release on GitHub, or null when it cannot be reached. GitHub's API (which knows every file and its
@@ -215,7 +215,11 @@ namespace ThemeEditor.App
                 : null;
             if (release == null || suffix == null)
                 return null;
-            return release.Assets.Find(a => a.Name != null && a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+            var asset = release.Assets.Find(a => a.Name != null && a.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+            // Releases no longer have a Windows ARM build: Windows on ARM runs the x64 one through its emulation.
+            if (asset == null && kind == InstallKind.WindowsInstaller && cpu == "arm64")
+                asset = release.Assets.Find(a => a.Name != null && a.Name.EndsWith("-win-x64-setup.exe", StringComparison.OrdinalIgnoreCase));
+            return asset;
         }
 
         // ---------------------------------------------------------------- Downloading and installing

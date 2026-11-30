@@ -31,8 +31,7 @@ Get the package for your system from the [**latest release**](https://github.com
 
 | System | File |
 |---|---|
-| Windows 10/11 (Intel/AMD) | `…-win-x64-setup.exe` |
-| Windows 11 on ARM | `…-win-arm64-setup.exe` |
+| Windows 10/11 (every PC, ARM laptops included) | `…-win-x64-setup.exe` |
 | macOS, Apple Silicon | `…-osx-arm64.dmg` |
 | macOS, Intel | `…-osx-x64.dmg` |
 | Linux (x86-64) | `…-linux-x64.tar.gz` |

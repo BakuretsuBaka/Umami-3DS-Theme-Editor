@@ -76,6 +76,11 @@ namespace ThemeEditor.Tests
             Assert.EndsWith("-osx-arm64.dmg", Update.AssetFor(release, InstallKind.MacApp, Architecture.Arm64).Name);
             Assert.EndsWith("-osx-x64.dmg", Update.AssetFor(release, InstallKind.MacApp, Architecture.X64).Name);
             Assert.Null(Update.AssetFor(release, InstallKind.Manual, Architecture.X64));
+
+            // Newer releases have no Windows ARM build: an ARM install updates with the x64 setup.
+            var withoutArm = new ReleaseInfo { Version = new Version(9, 2, 0) };
+            withoutArm.Assets.Add(new ReleaseAsset { Name = "Umami-3DS-Theme-Editor-9.2.0-win-x64-setup.exe" });
+            Assert.EndsWith("-win-x64-setup.exe", Update.AssetFor(withoutArm, InstallKind.WindowsInstaller, Architecture.Arm64).Name);
         }
 
         [Fact]
