@@ -104,6 +104,9 @@ For the *screen* eyedropper, install one of `grim`, `gnome-screenshot`, `spectac
 * **Never lose work:** the title bar marks unsaved changes with `*`, and New, Open and closing the window ask before discarding them.
 * **Images of any size:** pictures that don't have the exact texture size are fitted for you, by *crop to fill* or *stretch*.
   The editor picks the wide or the single-screen layout from the image's shape.
+* **Both Screens, One Picture:** one image is split across the top and bottom screen, leaving out the strip hidden behind the
+  hinge of the console you pick (3DS, 3DS XL, 2DS, New 3DS, New 3DS XL or New 2DS XL), and both screens can be exported as one
+  picture again.
 * **Auto Colors:** one click picks every colour of the theme from the top and bottom screen images, in four styles (Light, Dark,
   Vivid, Soft), with readable text guaranteed; Undo brings your colours back. Switching on a colour flag whose colours were never set
   now gives matching colours instead of pitch black.
@@ -147,18 +150,26 @@ For the *screen* eyedropper, install one of `grim`, `gnome-screenshot`, `spectac
 
 * **Theme ZIP:** *File → Export Theme ZIP* (`Ctrl/Cmd+E`) writes a Theme Plaza / Themezer ready package (theme, music, icon,
   a fresh preview and the name). Open or drop such a ZIP to unpack and load it.
-* **Upload to Themezer:** *File → Upload to Themezer...* uploads the theme with name, description, tags, music info, and public
-  or private. You sign in on Themezer's own page in your browser and allow Umami (a registered Themezer app, OAuth with PKCE),
+* **Upload to Themezer:** *File → Upload to Themezer...* uploads the theme with name (up to Themezer's 32 characters),
+  description, tags, music info, public or private, and the *Uses AI-generated images* flag. If you already uploaded a theme with
+  the same name, you can replace it (its page, link, downloads and likes stay) or keep both. Parts taken from other Themezer
+  themes, and the theme an edit started from, are credited in the description automatically, as long as they are unchanged. You sign in on Themezer's own page in your browser and allow Umami (a registered Themezer app, OAuth with PKCE),
   so Discord and Google accounts work too and Umami never sees your password. The access token is kept in the system's password
   vault (Keychain, Credential Manager or the Secret Service on Linux) for the next start; *Log out* revokes it, and you can also
   remove Umami under connected apps in your Themezer account.
 * **Open from the Web:** *File → Open from the Web...* downloads a theme from **Themezer** (quick ID like `T1A20D` or a link),
-  **3DSThem.es** or **Theme Plaza** (theme number or link) and opens it. 3DSThem.es themes come from its
+  **3DSThem.es**, **Theme Plaza** (theme number or link) or **Nintendo's official themes** (by region and number, such as
+  `EU-6`) and opens it. A second box searches all of them by name as you type. Signed in to Themezer, searches include what
+  your account may see. 3DSThem.es themes come from its
   [archive.org copy](https://archive.org/details/3dsthem.es-archive); Theme Plaza themes from the
   [archive.org copy](https://archive.org/details/3ds-theme-plaza-archive) of its adult section, otherwise from the Wayback
   Machine's copy of the download (only themes someone archived). The theme sits in a temporary folder: *Save* asks where to
   keep it, and the download is deleted when you move on.
 * **Send to CHMM2:** push the theme to the console over the network.
+* **Install on 3DS (QR Code):** *File → Install on 3DS (QR Code)...* puts the theme on Themezer as a temporary, unpublished
+  install and shows a QR code for Anemone3DS to scan.
+* **Audio checks:** before saving, exporting, uploading or sending, Umami warns once if the music is too large, mono or not
+  looping, or the sound effects are too large.
 * **Fast saving:** the LZ11 compressor finds matches with a hash chain instead of a brute-force search, about 50× faster with
   byte-identical output, so saving, exporting and sending never freeze the window.
 * Saving also writes a fresh `preview.png` and `info.smdh` next to the theme.
@@ -205,7 +216,8 @@ native speakers are very welcome.
 
 * WPF's pixel shader (`WarpEffect`) and `Viewport3D` don't exist outside Windows, so the animated top-screen pattern is a CPU port
   of the shader, and the 3D folder is drawn by a small software rasteriser.
-* The original in-place self-updater was removed; the editor only *notifies* about new releases.
+* The original self-updater was replaced: the installed Windows version and the macOS app download a new release, check its
+  SHA-256 checksum and restart as the new version; other copies point to the download page.
 * Settings live in `~/.config/UmamiThemeEditor/settings.json` (Linux/macOS) or `%AppData%\UmamiThemeEditor\settings.json` (Windows).
 </details>
 
