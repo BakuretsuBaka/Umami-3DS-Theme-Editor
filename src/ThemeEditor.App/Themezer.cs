@@ -397,7 +397,7 @@ namespace ThemeEditor.App
                 ["tags"] = new JArray(upload.Tags),
                 ["isPrivate"] = upload.IsPrivate,
                 ["isNSFW"] = upload.IsNsfw,
-                ["hasAIGeneratedImages"] = upload.HasAiImages,
+                ["isAIGenerated"] = upload.HasAiImages,
                 ["externalEditor"] = true,
                 ["body"] = null,
                 ["preview"] = null,

@@ -245,7 +245,7 @@ namespace ThemeEditor.Tests
             Assert.True((bool) d["externalEditor"]);
             Assert.True((bool) d["isPrivate"]);
             Assert.False((bool) d["isNSFW"]);
-            Assert.False((bool) d["hasAIGeneratedImages"]);
+            Assert.False((bool) d["isAIGenerated"]);
             Assert.Equal("Some Artist - Some Song", (string) d["bgmInfo"]);
             Assert.Null(((JObject) d).Property("uploadGrant"));
 
@@ -511,7 +511,7 @@ namespace ThemeEditor.Tests
             window.GetLogicalDescendants().OfType<CheckBox>().Single(c => (string) c.Content == MainResources.Themezer_AiImages).IsChecked = true;
             await window.UploadTheme();
             var create = fake.Operations.Single(op => ((string) op["query"]).Contains("createTheme"));
-            Assert.True((bool) create["variables"]["d"]["hasAIGeneratedImages"]);
+            Assert.True((bool) create["variables"]["d"]["isAIGenerated"]);
             Assert.Equal("A Very Long Theme Name That Goes", (string) create["variables"]["d"]["name"]);
             window.Close();
         }
