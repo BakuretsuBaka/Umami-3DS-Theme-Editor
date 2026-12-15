@@ -1,3 +1,5 @@
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-bakubaka-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bakubaka)
+
 <div align="center">
 
 <img src="docs/icon.png" width="128" height="128" alt="Umami 3DS Theme Editor icon">
