@@ -66,6 +66,7 @@ h2 small{display:block;font-size:.82rem;letter-spacing:.2em;text-transform:upper
 .dl a.rec{background:var(--red);color:#fff}
 .dl a.rec small{color:#ffd9d2}
 .dl a.rec::after{content:"For your computer";position:absolute;top:-14px;right:14px;background:var(--amber);color:#4a2c05;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border:2px solid var(--ink);border-radius:999px}
+.dl a.rec2::after{content:"Check your chip";position:absolute;top:-14px;right:14px;background:var(--cream);color:var(--ink);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border:2px solid var(--ink);border-radius:999px}
 .note{margin-top:24px;color:var(--mute);font-size:.92rem}
 .note a{color:var(--red2);font-weight:700;border-bottom:2px solid rgba(214,58,42,.35)}
 footer{border-top:3px solid var(--ink);padding:36px 0 56px;color:var(--mute);font-size:.92rem}
